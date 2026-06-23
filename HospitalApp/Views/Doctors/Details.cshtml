@@ -1,0 +1,17 @@
+@model HospitalApp.Models.Doctor
+@{ ViewBag.Title = "Doctor Details"; }
+
+<h4 class="mb-4">👨‍⚕️ Doctor Details</h4>
+<div class="card shadow-sm" style="max-width:500px">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-4">Name</dt>          <dd class="col-sm-8">@Model.FullName</dd>
+            <dt class="col-sm-4">Specialization</dt><dd class="col-sm-8">@Model.Specialization</dd>
+            <dt class="col-sm-4">Assigned Ward</dt> <dd class="col-sm-8">@Model.AssignedWard</dd>
+            <dt class="col-sm-4">Phone</dt>         <dd class="col-sm-8">@Model.Phone</dd>
+            <dt class="col-sm-4">Status</dt>        <dd class="col-sm-8">@(Model.IsAvailable ? "Available" : "Unavailable")</dd>
+        </dl>
+        <a href="@Url.Action("Edit", new { id = Model.DoctorId })" class="btn btn-warning btn-sm">Edit</a>
+        <a href="@Url.Action("Index")" class="btn btn-secondary btn-sm ml-2">Back to List</a>
+    </div>
+</div>

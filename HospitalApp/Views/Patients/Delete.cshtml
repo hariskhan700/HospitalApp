@@ -1,0 +1,21 @@
+@model HospitalApp.Models.Patient
+@{ ViewBag.Title = "Delete Patient"; }
+
+<h4 class="mb-4 text-danger">⚠️ Delete Patient</h4>
+<p>Are you sure you want to delete this patient?</p>
+
+<div class="card shadow-sm" style="max-width:500px">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-4">Name</dt>  <dd class="col-sm-8">@Model.FullName</dd>
+            <dt class="col-sm-4">CNIC</dt>  <dd class="col-sm-8">@Model.CNIC</dd>
+            <dt class="col-sm-4">Phone</dt> <dd class="col-sm-8">@Model.Phone</dd>
+        </dl>
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a href="@Url.Action("Index")" class="btn btn-secondary ml-2">Cancel</a>
+        }
+    </div>
+</div>

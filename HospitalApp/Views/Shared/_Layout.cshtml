@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - MediCore City Hospital</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f0f4f8; padding-top: 60px; }
+        .navbar-brand { font-weight: 700; letter-spacing: 0.5px; }
+        .sidebar { min-height: calc(100vh - 60px); background: #1a3c5e; padding-top: 20px; }
+        .sidebar a { color: #c8d8e8; display: block; padding: 10px 20px; font-size: 14px; text-decoration: none; }
+        .sidebar a:hover, .sidebar a.active { background: #2a5080; color: #fff; }
+        .sidebar .menu-label { color: #7a9fc0; font-size: 11px; font-weight: 600; padding: 14px 20px 4px; text-transform: uppercase; letter-spacing: 1px; }
+        .main-content { padding: 24px; }
+        .stat-card { border-radius: 10px; border: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .footer { text-align: center; color: #888; font-size: 13px; padding: 20px 0; margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="@Url.Action("Index","Home")">🏥 MediCore City Hospital</a>
+            <span class="navbar-text text-light" style="font-size:13px;">Patient Flow &amp; Bed Management System</span>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 p-0 sidebar">
+                <div class="menu-label">Main</div>
+                <a href="@Url.Action("Index","Home")">📊 Dashboard</a>
+                <div class="menu-label">Management</div>
+                <a href="@Url.Action("Index","Patients")">🧑‍⚕️ Patients</a>
+                <a href="@Url.Action("Index","Doctors")">👨‍⚕️ Doctors</a>
+                <a href="@Url.Action("Index","Admissions")">🛏️ Admissions</a>
+                <div class="menu-label">Actions</div>
+                <a href="@Url.Action("Create","Patients")">+ Add Patient</a>
+                <a href="@Url.Action("Create","Doctors")">+ Add Doctor</a>
+                <a href="@Url.Action("Create","Admissions")">+ New Admission</a>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 main-content">
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        @TempData["Success"]
+                        <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+                    </div>
+                }
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">&copy; @DateTime.Now.Year MediCore City Hospital — Final Year Project</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.3/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@3.2.12/dist/jquery.validate.unobtrusive.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

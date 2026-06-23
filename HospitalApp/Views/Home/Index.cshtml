@@ -1,0 +1,112 @@
+@model HospitalApp.ViewModels.DashboardViewModel
+@{ ViewBag.Title = "Dashboard"; }
+
+<h4 class="mb-4">📊 Hospital Dashboard</h4>
+
+<!-- Summary Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card text-white bg-primary">
+            <div class="card-body">
+                <h2 class="mb-0">@Model.TotalPatients</h2>
+                <p class="mb-0">Total Patients</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-white bg-success">
+            <div class="card-body">
+                <h2 class="mb-0">@Model.TotalDoctors</h2>
+                <p class="mb-0">Total Doctors</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-white bg-warning">
+            <div class="card-body">
+                <h2 class="mb-0">@Model.ActiveAdmissions</h2>
+                <p class="mb-0">Active Admissions</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-white bg-danger">
+            <div class="card-body">
+                <h2 class="mb-0">@Model.PendingDischarges</h2>
+                <p class="mb-0">Pending Discharges</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Ward Occupancy (GCN=0 requirement) -->
+<h5 class="mb-3">🏨 Ward Occupancy &amp; Bed Availability</h5>
+<div class="row mb-4">
+
+    @* General Ward *@
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="card-body">
+                <h6>General Ward</h6>
+                <div class="progress mb-2">
+                    <div class="progress-bar bg-info" style="width:@Model.GeneralPercent%">@Model.GeneralPercent%</div>
+                </div>
+                <small class="text-muted">@Model.GeneralOccupied / @Model.GeneralCapacity beds occupied</small><br />
+                <span class="badge badge-success">@Model.GeneralAvailable available</span>
+            </div>
+        </div>
+    </div>
+
+    @* ICU *@
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="card-body">
+                <h6>ICU</h6>
+                <div class="progress mb-2">
+                    <div class="progress-bar bg-danger" style="width:@Model.ICUPercent%">@Model.ICUPercent%</div>
+                </div>
+                <small class="text-muted">@Model.ICUOccupied / @Model.ICUCapacity beds occupied</small><br />
+                <span class="badge badge-success">@Model.ICUAvailable available</span>
+            </div>
+        </div>
+    </div>
+
+    @* Maternity *@
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="card-body">
+                <h6>Maternity Ward</h6>
+                <div class="progress mb-2">
+                    <div class="progress-bar bg-warning" style="width:@Model.MaternityPercent%">@Model.MaternityPercent%</div>
+                </div>
+                <small class="text-muted">@Model.MaternityOccupied / @Model.MaternityCapacity beds occupied</small><br />
+                <span class="badge badge-success">@Model.MaternityAvailable available</span>
+            </div>
+        </div>
+    </div>
+
+    @* Pediatric *@
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="card-body">
+                <h6>Pediatric Ward</h6>
+                <div class="progress mb-2">
+                    <div class="progress-bar bg-success" style="width:@Model.PediatricPercent%">@Model.PediatricPercent%</div>
+                </div>
+                <small class="text-muted">@Model.PediatricOccupied / @Model.PediatricCapacity beds occupied</small><br />
+                <span class="badge badge-success">@Model.PediatricAvailable available</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick links -->
+<div class="card stat-card">
+    <div class="card-body">
+        <h6>Quick Actions</h6>
+        <a href="@Url.Action("Create","Patients")" class="btn btn-primary btn-sm mr-2">+ Add Patient</a>
+        <a href="@Url.Action("Create","Doctors")"  class="btn btn-success btn-sm mr-2">+ Add Doctor</a>
+        <a href="@Url.Action("Create","Admissions")" class="btn btn-warning btn-sm mr-2">+ New Admission</a>
+        <a href="@Url.Action("Index","Admissions")" class="btn btn-secondary btn-sm">View All Admissions</a>
+    </div>
+</div>

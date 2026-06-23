@@ -1,0 +1,42 @@
+@model HospitalApp.Models.Doctor
+@{ ViewBag.Title = "Add Doctor"; }
+
+<h4 class="mb-4">👨‍⚕️ Add New Doctor</h4>
+
+<div class="card shadow-sm" style="max-width:600px">
+    <div class="card-body">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.FullName)
+                @Html.TextBoxFor(m => m.FullName, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.FullName, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.Specialization)
+                @Html.TextBoxFor(m => m.Specialization, new { @class = "form-control", placeholder = "e.g. General Medicine" })
+                @Html.ValidationMessageFor(m => m.Specialization, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.AssignedWard)
+                @Html.DropDownListFor(m => m.AssignedWard, new SelectList(new[]{"General","ICU","Maternity","Pediatric"}), "-- Select Ward --", new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.AssignedWard, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.Phone)
+                @Html.TextBoxFor(m => m.Phone, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Phone, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group form-check">
+                @Html.CheckBoxFor(m => m.IsAvailable, new { @class = "form-check-input" })
+                <label class="form-check-label">Available for Patients</label>
+            </div>
+
+            <button type="submit" class="btn btn-success">Save Doctor</button>
+            <a href="@Url.Action("Index")" class="btn btn-secondary ml-2">Cancel</a>
+        }
+    </div>
+</div>

@@ -1,0 +1,43 @@
+@model HospitalApp.Models.Admission
+@{ ViewBag.Title = "New Admission"; }
+
+<h4 class="mb-4">🛏️ New Patient Admission</h4>
+
+<div class="card shadow-sm" style="max-width:600px">
+    <div class="card-body">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                <label>Patient</label>
+                @Html.DropDownList("PatientId", (SelectList)ViewBag.PatientId, "-- Select Patient --", new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.PatientId, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                <label>Doctor (Available only)</label>
+                @Html.DropDownList("DoctorId", (SelectList)ViewBag.DoctorId, "-- Select Doctor --", new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.DoctorId, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                <label>Ward</label>
+                @Html.DropDownList("Ward", (SelectList)ViewBag.Wards, "-- Select Ward --", new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Ward, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.BedNumber)
+                @Html.TextBoxFor(m => m.BedNumber, new { @class = "form-control", type = "number", min = "1", max = "100" })
+                @Html.ValidationMessageFor(m => m.BedNumber, "", new { @class = "text-danger" })
+                <small class="text-muted">General: 1-20 | ICU: 1-10 | Maternity: 1-15 | Pediatric: 1-12</small>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.TreatmentNotes)
+                @Html.TextAreaFor(m => m.TreatmentNotes, new { @class = "form-control", rows = 3 })
+            </div>
+
+            <button type="submit" class="btn btn-warning">Admit Patient</button>
+            <a href="@Url.Action("Index")" class="btn btn-secondary ml-2">Cancel</a>
+        }
+    </div>
+</div>

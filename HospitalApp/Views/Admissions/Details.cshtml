@@ -1,0 +1,20 @@
+@model HospitalApp.Models.Admission
+@{ ViewBag.Title = "Admission Details"; }
+
+<h4 class="mb-4">🛏️ Admission Details</h4>
+<div class="card shadow-sm" style="max-width:550px">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-5">Patient</dt>        <dd class="col-sm-7">@Model.Patient.FullName</dd>
+            <dt class="col-sm-5">Doctor</dt>         <dd class="col-sm-7">@Model.Doctor.FullName</dd>
+            <dt class="col-sm-5">Ward</dt>           <dd class="col-sm-7">@Model.Ward</dd>
+            <dt class="col-sm-5">Bed Number</dt>     <dd class="col-sm-7">@Model.BedNumber</dd>
+            <dt class="col-sm-5">Admission Date</dt> <dd class="col-sm-7">@Model.AdmissionDate.ToString("dd MMM yyyy, h:mm tt")</dd>
+            <dt class="col-sm-5">Discharge Date</dt> <dd class="col-sm-7">@(Model.DischargeDate.HasValue ? Model.DischargeDate.Value.ToString("dd MMM yyyy") : "Not yet discharged")</dd>
+            <dt class="col-sm-5">Status</dt>         <dd class="col-sm-7">@Model.Status</dd>
+            <dt class="col-sm-5">Treatment Notes</dt><dd class="col-sm-7">@(string.IsNullOrEmpty(Model.TreatmentNotes) ? "None" : Model.TreatmentNotes)</dd>
+        </dl>
+        <a href="@Url.Action("Edit", new { id = Model.AdmissionId })" class="btn btn-warning btn-sm">Edit / Discharge</a>
+        <a href="@Url.Action("Index")" class="btn btn-secondary btn-sm ml-2">Back to List</a>
+    </div>
+</div>

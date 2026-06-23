@@ -1,0 +1,50 @@
+@model HospitalApp.Models.Admission
+@{ ViewBag.Title = "Edit Admission"; }
+
+<h4 class="mb-4">✏️ Edit Admission / Discharge Patient</h4>
+
+<div class="card shadow-sm" style="max-width:600px">
+    <div class="card-body">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.AdmissionId)
+            @Html.HiddenFor(m => m.AdmissionDate)
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                <label>Patient</label>
+                @Html.DropDownList("PatientId", (SelectList)ViewBag.PatientId, new { @class = "form-control" })
+            </div>
+            <div class="form-group">
+                <label>Doctor</label>
+                @Html.DropDownList("DoctorId", (SelectList)ViewBag.DoctorId, new { @class = "form-control" })
+            </div>
+            <div class="form-group">
+                <label>Ward</label>
+                @Html.DropDownList("Ward", (SelectList)ViewBag.Wards, new { @class = "form-control" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.BedNumber)
+                @Html.TextBoxFor(m => m.BedNumber, new { @class = "form-control", type = "number" })
+                @Html.ValidationMessageFor(m => m.BedNumber, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                <label>Status</label>
+                @Html.DropDownList("Status", (SelectList)ViewBag.Statuses, new { @class = "form-control" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.DischargeDate)
+                @Html.TextBoxFor(m => m.DischargeDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                <small class="text-muted">Set if discharging the patient today.</small>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.TreatmentNotes)
+                @Html.TextAreaFor(m => m.TreatmentNotes, new { @class = "form-control", rows = 3 })
+            </div>
+
+            <button type="submit" class="btn btn-warning">Update</button>
+            <a href="@Url.Action("Index")" class="btn btn-secondary ml-2">Cancel</a>
+        }
+    </div>
+</div>
